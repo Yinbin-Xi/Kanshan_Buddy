@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#3A5A46">
+  <meta name="description" content="住在桌边的刘看山。推开窗是一整幅画，往下滑开启伴读、远行与交谈。">
+  <title>赛博刘看山 · 看山的小屋</title>
+  <link rel="icon" href="./assets/pose-wave.webp">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div id="pano-backdrop" class="pano-backdrop" aria-hidden="false">
+    <iframe id="cottage-world" title="看山全景世界" src="./scene/index.html" sandbox="allow-scripts allow-same-origin allow-popups allow-downloads" allow="autoplay"></iframe>
+    <div id="pano-scrim" class="pano-scrim" aria-hidden="true"></div>
+  </div>
+
+  <header id="topbar" class="topbar"></header>
+  <div id="drawers" class="drawers"></div>
+  <div id="app" class="scroll-canvas"><div class="initial"><div class="loading-orb"></div><p>正在展开看山的风景长卷…</p></div></div>
+
+  <div id="fx-layer" class="fx-layer" aria-hidden="true"></div>
+  <div id="toasts" class="toasts" role="status" aria-live="polite"></div>
+  <script type="module" src="./app.mjs"></script>
+</body>
+</html>

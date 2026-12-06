@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d1c17">
+<title>看山看世界</title>
+<link rel="stylesheet" href="./scene.css">
+</head>
+<body>
+<div id="app">
+  <div id="stage">
+    <div class="bg on" id="bg0"></div><div class="bg" id="bg1"></div><div class="bg" id="bg2"></div><div class="bg" id="bg3"></div>
+    <div class="bg" id="bg4"></div><div class="bg" id="bg5"></div><div class="bg" id="bg6"></div><div class="bg" id="bg7"></div>
+    <div class="depth depth-far" id="depthFar"></div><div class="depth depth-near" id="depthNear"></div>
+    <svg class="road" id="road" viewBox="0 0 100 100" preserveAspectRatio="none"><path id="roadPath" d=""/></svg>
+    <div class="vig"></div>
+    <div id="ambient"></div>
+    <div class="actor" id="actor" data-mood="idle">
+      <div class="bed" id="bed"><img id="imgBed" alt=""><img class="lying" id="imgLying" alt=""></div><div class="halo"></div><div class="shadow" id="shadow"></div>
+      <div class="figure" id="figure">
+        <img class="arm" id="armFar" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="">
+        <img class="leg" id="legL" alt=""><img class="leg" id="legR" alt="">
+        <img id="imgStand" alt="刘看山">
+        <canvas id="actorCanvas" width="332" height="480" aria-hidden="true"></canvas>
+        <img id="imgBody" alt="" aria-hidden="true"><img class="arm" id="armNear" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="">
+      </div>
+    </div>
+    <div class="fg"></div>
+  </div>
+
+  <div class="hud top">
+    <div class="brand"><i></i><span id="brandName">看山看世界</span></div>
+    <div class="hud-right">
+      <button class="glass icon" id="mapBtn" title="选择世界与城市地标">🌍 看世界</button>
+      <button class="glass icon" id="exploreBtn" title="切换景点镜头">深入镜头</button>
+      <button class="glass icon" id="guideBtn" title="听看山讲解">听导览</button>
+      <button class="glass icon" id="memeBtn" title="知乎纸条铺">🎲 纸条铺</button>
+      <button class="glass icon" id="voiceBtn" title="语音对话">🎤</button>
+      <button class="glass icon" id="textBtn" aria-label="用文字对话" title="用文字对话">⌨</button>
+      <button class="glass" id="conn"><b></b><span id="connText">未连接</span></button>
+      <button class="glass icon" id="helpBtn" title="玩法说明">?</button>
+      <button class="glass icon" id="gear" title="连接设置">⚙</button>
+    </div>
+  </div>
+  <div id="caption"></div>
+  <div id="bubble"><span class="who">刘看山</span><span id="bubbleText"></span></div>
+  <div id="toast"></div>
+  <div id="spotTitle"></div>
+  <div id="voiceBar"><input id="voiceText" aria-label="和看山对话" placeholder="比如：带我去巴黎" spellcheck="false"><button id="voiceSend">发送</button></div>
+  <aside id="nightCard" hidden aria-label="晚安陪伴"><span>你休息吧，我在这儿。晚安。</span><button id="nightEnd">结束陪伴</button></aside>
+
+  <aside id="travelCard" hidden aria-label="看山导览">
+    <button type="button" id="travelPreview" aria-label="查看完整景色"><img id="travelPhoto" alt=""></button>
+    <div class="travelCopy"><div id="travelLabel"></div><strong id="travelName"></strong>
+      <p id="travelStory"></p>
+      <div class="travelActions"><button id="travelListen">▶ 听看山说</button><button id="travelNext">下一站</button><button id="viewBtn" aria-pressed="false">只看风景</button></div>
+      <details id="travelAttribution"><summary>照片来源</summary><a id="photoCredit" target="_blank" rel="noopener"></a><a id="photoLicense" target="_blank" rel="noopener" hidden></a></details>
+    </div>
+  </aside>
+
+  <div class="hud bottom">
+    <div class="meters">
+      <div class="m"><span>饱腹</span><b><i id="barFull" style="width:78%"></i></b></div>
+      <div class="m heart"><span>心情</span><b><i id="barJoy" style="width:82%"></i></b></div>
+      <div class="m bond"><span>亲密</span><b><i id="barBond" style="width:0%"></i></b></div>
+    </div>
+    <div class="dock">
+      <div class="dockgroup">
+        <div class="circles" id="worlds">
+          <button class="circle" data-w="0" data-on="1" title="草原">🌿</button>
+          <button class="circle" data-w="1" title="雪原">❄️</button>
+          <button class="circle" data-w="2" title="海岸">🌊</button>
+          <button class="circle" data-w="3" title="星夜">✨</button>
+        </div>
+        <span class="docklabel">自然</span>
+      </div>
+      <div class="dockgroup">
+        <div class="circles" id="cityDock">
+          <button class="circle" data-w="4" title="上海">🏙</button>
+          <button class="circle" data-w="5" title="北京">🏯</button>
+          <button class="circle" data-w="6" title="新疆">🏔</button>
+          <button class="circle" data-w="7" title="成都">🐼</button>
+        </div>
+        <span class="docklabel">城市</span>
+      </div>
+      <span class="sep"></span>
+      <div class="dockgroup">
+        <div class="circles">
+          <button class="glass act" id="greetActBtn" title="打招呼与表情互动">👋</button>
+          <button class="glass act" data-act="feed" title="从食物柜投喂">🍎</button>
+          <button class="glass act" data-act="pat" title="摸摸头">✋</button>
+          <button class="glass act" id="runActBtn" title="快跑两步">🏃</button>
+          <button class="glass act" data-act="talk" title="陪玩对话">💬</button>
+          <button class="glass act" id="memeDockBtn" title="知乎纸条铺">🎲</button>
+          <button class="glass act" id="worldDockBtn" title="探索全部 20 处世界与城市风景">🌍</button>
+          <button class="glass act" id="nightBtn" data-act="rest" title="晚安陪伴" aria-pressed="false">☾</button>
+        </div>
+        <span class="docklabel">互动与世界</span>
+      </div>
+      <div id="greetTray" hidden aria-label="看山打招呼与表情互动">
+        <header><span>和看山互动 · 点选动作（直接点看山也会回应）</span><button type="button" id="closeGreetTray" aria-label="关闭" style="border:0;background:none;color:#7A879B;font-size:15px">×</button></header>
+        <div class="tray-items" id="greetItems">
+          <button type="button" class="tray-btn" data-greet="wave">👋 打招呼</button>
+          <button type="button" class="tray-btn" data-greet="cheer">🎉 开心跳</button>
+          <button type="button" class="tray-btn" data-greet="nuzzle">🥰 蹭蹭你</button>
+          <button type="button" class="tray-btn" data-greet="surprise">😮 惊喜</button>
+          <button type="button" class="tray-btn" data-greet="curious">🤔 歪头看</button>
+          <button type="button" class="tray-btn" data-greet="stretch">🙆 伸懒腰</button>
+          <button type="button" class="tray-btn" data-greet="nap">💤 小憩</button>
+        </div>
+      </div>
+      <div id="feedTray" hidden aria-label="选择投喂食物">
+        <header><span>小屋食物柜 · 点选投喂</span><button type="button" id="closeFeedTray" aria-label="关闭" style="border:0;background:none;color:#7A879B;font-size:15px">×</button></header>
+        <div class="tray-items" id="trayItems"></div>
+      </div>
+    </div>
+  </div>
+
+  <dialog id="dlg">
+    <h2>连接设备</h2>
+    <p class="sub">双击网页即可体验。连接 ESP32 后，可将场景与互动同步到实体伙伴。</p>
+    <label>连接方式</label>
+    <select id="cfgMode"><option value="device">ESP32 热点直连</option><option value="relay">本地中继</option></select>
+    <label>设备地址</label>
+    <input id="cfgDevice" value="http://192.168.4.1" spellcheck="false">
+    <label>中继地址</label>
+    <input id="cfgRelay" value="http://127.0.0.1:8787" spellcheck="false">
+    <p class="sub" id="connHint" role="status"></p>
+    <button type="button" id="cfgDisconnect" hidden>断开设备</button>
+    <div class="row"><button id="cfgCancel">关闭</button><button class="ok" id="cfgSave">检测设备</button></div>
+    <small>设备热点：LiuKanshan-Buddy / Kanshan-2026</small>
+  </dialog>
+
+  <dialog id="mapDlg">
+    <h2>去看世界</h2>
+    <p class="sub">看看你想去的地方。</p>
+    <form id="citySearch"><input id="cityQuery" aria-label="城市或景点" placeholder="搜索城市或景点" maxlength="40"><button type="submit">找地方</button></form>
+    <div id="cityResult" aria-live="polite"></div>
+    <div class="citygrid" id="cityGrid"></div>
+    <div class="row"><button id="mapClose">返回</button></div>
+  </dialog>
+
+  <dialog id="guideDlg">
+    <h2>听看山说</h2>
+    <p class="sub" id="guideSub">看山是你的小导游：介绍风景、带路、推荐玩法，也能陪你玩。</p>
+    <div class="guidetabs" id="guideTabs"></div>
+    <div id="guideText"></div>
+    <label for="voiceChoice">音色（内置童声优先）</label><select id="voiceChoice"></select><div class="guidehint" id="voiceStatus" aria-live="polite"></div>
+    <div class="row"><button id="speakBtn" class="ok">▶ 播放</button><button id="guideClose">收起</button></div>
+  </dialog>
+
+  <dialog id="helpDlg">
+    <h2>这是什么</h2>
+    <p class="sub">连接设备后，网页和实体伙伴可以同步互动。</p>
+    <div class="helpsec"><b>怎么玩</b><p>点地面：看山会迈着交替的步子沿小路走过去，留下脚印。🍎 投喂、✋ 摸头、💬 说话会同步到已连接的设备。</p></div>
+    <div class="helpsec"><b>说句话就行</b><p>点右上角的麦克风说「带我去杭州」，也可以用键盘按钮输入。连接本地中继后可以继续聊。</p></div>
+    <div class="helpsec"><b>深入看看</b><p>点「看世界」选择真实地标。用「只看风景」放大观看完整照片，用「听导览」看看山的实地建议。</p></div>
+    <div class="helpsec"><b>知乎纸条</b><p>🎲 抽一张纸条，看看问题和神评论，再让看山吐槽一句。抽完可以换一张，也可以直接说「抽张纸条」。</p></div>
+    <div class="helpsec"><b>连接硬件</b><p>先在手机或电脑的 Wi‑Fi 设置里加入设备热点 LiuKanshan-Buddy，再回网页检测设备。用现有局域网时，填写串口输出的设备 IP。</p></div>
+    <div class="row"><button id="helpClose">知道了</button></div>
+  </dialog>
+
+  <dialog id="exploreDlg">
+    <h2>深入看看</h2>
+    <p class="sub" id="exploreSub">选一个角落，看山会走过去，慢慢讲给你听。</p>
+    <div class="spotgrid" id="spotGrid"></div>
+    <div class="row"><button id="exploreClose">收起</button></div>
+  </dialog>
+
+  <dialog id="memeDlg">
+    <h2>看山纸条铺</h2>
+    <p class="sub">抽一张纸条，看看问题、神评论，再让看山吐槽一句。</p>
+    <div class="meme-paper" id="memePaper">
+      <span class="meme-tag" id="memeTag">知乎热梗</span>
+      <div class="meme-q" id="memeQ">点「抽一张」开始。</div>
+      <div class="meme-comments" id="memeComments"></div>
+      <div class="meme-roast" id="memeRoast"></div>
+    </div>
+    <div class="row"><button id="memeDraw" class="primary-btn">🎲 换一张</button><button id="memeRoastBtn">💬 看山吐槽</button><button id="memeSaveBtn">📸 存为拍立得</button><button id="memeClose">收起</button></div>
+  </dialog>
+</div>
+<script src="./gait.js"></script>
+<script src="./scene.js"></script>
+</body>
+</html>

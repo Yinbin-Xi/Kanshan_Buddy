@@ -1,0 +1,7 @@
+﻿resources/app/runtime/
+*.exe
+*.dll
+*.pak
+*.bin
+*.dat
+locales/

@@ -1,0 +1,38 @@
+# 依赖与运行时
+node_modules/
+runtime/
+
+# 环境变量与本地数据
+.env
+.env.*
+!.env.example
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+
+# 构建产物
+build/
+dist/
+*.exe
+*.dll
+*.pak
+*.bin
+*.elf
+*.map
+flasher_args.json
+sdkconfig
+sdkconfig.old
+managed_components/
+.espressif/
+CMakeCache.txt
+CMakeFiles/
+compile_commands.json
+
+# 编辑器与系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.log
+*.tmp

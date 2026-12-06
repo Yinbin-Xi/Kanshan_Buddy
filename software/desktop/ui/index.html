@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; media-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>看山桌宠</title>
+  <link rel="stylesheet" href="pet.css">
+  <script defer src="core.js"></script>
+  <script defer src="gait.js"></script>
+  <script defer src="pet.js"></script>
+</head>
+<body data-mode="pet" data-pose="idle" data-stage-side="right" data-theme="sand">
+  <main class="shell" aria-label="刘看山桌宠">
+    <section id="chat-panel" class="panel chat" aria-labelledby="chat-title" hidden>
+      <header class="panel-head drag">
+        <div>
+          <div class="title-row">
+            <h1 id="chat-title">刘看山</h1>
+            <kbd class="kbd-hint" title="全局唤醒快捷键">Alt+K</kbd>
+          </div>
+          <span class="connection"><i></i><span id="chat-state">本地模式</span></span>
+        </div>
+        <button id="close-chat" class="icon" title="收起" aria-label="收起对话">×</button>
+      </header>
+      <div class="reply-wrap">
+        <span id="reply-badge" class="reply-badge" hidden>知乎直答</span>
+        <p id="reply" class="reply" role="status" aria-live="polite">嘿，我在。</p>
+      </div>
+      <button id="card" class="card" hidden></button>
+      <form id="chat-form" class="composer">
+        <label class="sr-only" for="message">对刘看山说</label>
+        <input id="message" maxlength="300" autocomplete="off" placeholder="问知乎，或跟看山说句话…">
+        <button id="send-message" class="primary" type="submit">发送</button>
+      </form>
+      <div class="quick">
+        <button id="focus-demo" type="button">体验 10s</button>
+        <button id="focus-five" type="button">专注 5 分</button>
+        <button id="focus-long" type="button">专注 25 分</button>
+        <button id="open-settings" type="button">设置</button>
+      </div>
+    </section>
+
+    <section id="settings-panel" class="panel settings" aria-labelledby="settings-title" hidden>
+      <header class="panel-head drag">
+        <div>
+          <h1 id="settings-title">连接与伴读设置</h1>
+          <span class="connection"><i></i><span id="settings-state">本地模式</span></span>
+        </div>
+        <button id="close-settings" class="icon" title="收起" aria-label="收起连接设置">×</button>
+      </header>
+      <form id="zhihu-form" class="connect-form">
+        <label for="zhihu-secret">知乎 Access Secret</label>
+        <input id="zhihu-secret" type="password" autocomplete="off" placeholder="40 位密钥，本机加密保存" minlength="40" maxlength="40" required>
+        <div class="actions">
+          <button class="primary" type="submit">连接知乎</button>
+          <button id="settings-cottage" type="button">打开小屋 ↗</button>
+        </div>
+        <p id="zhihu-status" role="status">桌宠和小屋自动联动，填入密钥后可实时查知乎热榜与直答。</p>
+      </form>
+      <form id="esp32-form" class="connect-form">
+        <label for="esp32-code">ESP32 彩屏配对码</label>
+        <input id="esp32-code" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="在彩屏工具页点 PAIR" required pattern="[0-9]{6}">
+        <input id="esp32-ip" aria-label="ESP32 IP（可选）" placeholder="IP（直连板子热点可留空）">
+        <button id="esp32-pair" type="submit">连接 ESP32</button>
+        <p id="esp32-status" role="status"></p>
+      </form>
+      <details><summary>队友的远程联调服务</summary>
+      <form id="connect-form" class="connect-form">
+        <label for="http-url">HTTP 服务地址</label>
+        <input id="http-url" placeholder="https://你的服务域名" autocapitalize="off" spellcheck="false" required>
+        <label for="ws-url">WebSocket 地址</label>
+        <input id="ws-url" placeholder="wss://你的服务域名/ws" autocapitalize="off" spellcheck="false" required>
+        <div class="field-pair">
+          <label>会话编号<input id="session-id" maxlength="128" autocomplete="off" required></label>
+          <label>配对凭证<input id="credential" type="password" maxlength="2048" autocomplete="off" required></label>
+        </div>
+        <div class="actions">
+          <button class="primary" type="submit">连接</button>
+          <button id="disconnect" type="button">切回本地</button>
+        </div>
+      </form>
+      <div class="diagnostic">
+        <button id="sample" type="button">注入测试事件</button>
+        <p id="connection-detail" role="status">本地模式</p>
+        <p id="last-event" role="status">等待示例或联调事件</p>
+      </div>
+      </details>
+    </section>
+
+    <section id="menu-panel" class="panel pet-menu" aria-labelledby="menu-title" hidden>
+      <header class="panel-head drag">
+        <h1 id="menu-title">刘看山</h1>
+        <button id="close-menu" class="icon" title="收起" aria-label="收起桌宠菜单">×</button>
+      </header>
+      <div class="menu-tabs" aria-label="桌宠菜单分类">
+        <button type="button" data-tab="activity" aria-pressed="true">互动</button>
+        <button type="button" data-tab="moods" aria-pressed="false">表情</button>
+        <button type="button" data-tab="themes" aria-pressed="false">主题</button>
+      </div>
+      <div id="tab-activity" class="moods" role="group" aria-label="常用互动">
+        <button id="pet-wave" type="button">👋 打招呼</button>
+        <button id="pet-nuzzle" type="button">🥰 摸摸头</button>
+        <button id="pet-walk" type="button">散步走</button>
+        <button id="pet-run" type="button">跑两步</button>
+        <button id="pet-sit" type="button" aria-pressed="false">坐一下</button>
+        <button id="pet-focus" type="button">一起专注</button>
+        <button id="pet-mail" type="button">路上见闻</button>
+        <button id="pet-home" type="button">回小屋 ↗</button>
+        <button id="pet-talk" type="button">对话</button>
+      </div>
+      <div id="tab-moods" class="moods" role="group" aria-label="角色表情" hidden>
+        <button data-expression="wave" type="button"><span class="mood-mark" aria-hidden="true">↗</span>挥手</button>
+        <button data-expression="bounce" type="button"><span class="mood-mark" aria-hidden="true">⌣</span>开心</button>
+        <button data-expression="surprise" type="button"><span class="mood-mark" aria-hidden="true">!</span>惊讶</button>
+        <button data-expression="comfort" type="button"><span class="mood-mark" aria-hidden="true">♡</span>安慰</button>
+        <button data-expression="curious" type="button"><span class="mood-mark" aria-hidden="true">?</span>好奇</button>
+        <button data-expression="sleep" type="button"><span class="mood-mark sleep-mark" aria-hidden="true">z</span>休息</button>
+      </div>
+      <div id="tab-themes" class="moods themes" role="group" aria-label="切换底座主题" hidden>
+        <button type="button" data-theme-choice="sand" aria-pressed="true"><i aria-hidden="true"></i>沙洲</button>
+        <button type="button" data-theme-choice="wood" aria-pressed="false"><i aria-hidden="true"></i>原木</button>
+        <button type="button" data-theme-choice="grass" aria-pressed="false"><i aria-hidden="true"></i>草地</button>
+        <button type="button" data-theme-choice="night" aria-pressed="false"><i aria-hidden="true"></i>观星台</button>
+        <button type="button" data-theme-choice="snow" aria-pressed="false"><i aria-hidden="true"></i>雪地</button>
+        <button type="button" data-theme-choice="glass" aria-pressed="false"><i aria-hidden="true"></i>玻璃</button>
+      </div>
+      <div class="pet-size" role="group" aria-label="桌宠大小">
+        <label for="size-slider">大小</label>
+        <input id="size-slider" type="range" min="40" max="100" step="1" value="100">
+        <span class="size-percent">
+          <input id="size-value" type="number" min="40" max="100" step="1" value="100" aria-label="大小百分比">
+          <span aria-hidden="true">%</span>
+        </span>
+      </div>
+      <div class="pet-preferences">
+        <button id="pin-toggle" type="button" aria-pressed="true">置顶</button>
+        <button id="menu-mute" type="button" aria-pressed="false">静音</button>
+        <button id="clip-toggle" type="button" aria-pressed="true" title="复制词句时轻提示查知乎">伴读</button>
+        <button id="menu-settings" type="button" title="连接设置" aria-label="连接设置">设置</button>
+      </div>
+      <footer class="menu-footer">
+        <button id="hide-pet" type="button">暂时隐藏</button>
+        <button id="quit-pet" type="button">退出桌宠</button>
+      </footer>
+    </section>
+
+    <div class="stage">
+      <div id="stage-scene" class="stage-scene">
+        <button id="clip-pill" class="clip-pill" type="button" hidden></button>
+        <div id="caption" class="caption" role="status" aria-live="polite" hidden></div>
+        <span id="contact-shadow" class="contact-shadow" aria-hidden="true"></span>
+        <span id="seat-cushion" class="seat-cushion" aria-hidden="true"></span>
+        <button id="mascot" type="button" class="mascot" title="单击互动，双击回小屋，按住拖动（贴边可探头）" aria-label="刘看山，单击互动，双击回小屋，按住拖动">
+          <canvas id="sprite" width="376" height="382" aria-hidden="true"></canvas>
+        </button>
+        <button id="pet-base" class="sand-base" type="button" title="点底座让刘看山小跑，按住可以拖动" aria-label="底座，点击小跑或按住拖动">
+          <span class="sand-surface" aria-hidden="true"></span>
+          <span class="sand-pebbles" aria-hidden="true"></span>
+          <span id="travel-badge" class="travel-badge" hidden>旅途中</span>
+        </button>
+        <div id="timer" class="tomato-clock" hidden>
+          <span class="clock-leaves" aria-hidden="true"></span>
+          <div class="clock-face">
+            <span id="timer-readout" role="timer" aria-label="剩余专注时间"></span>
+          </div>
+          <button id="clock-find" class="clock-find" type="button" aria-label="专注完成，去知乎找见闻" hidden>路上见闻</button>
+        </div>
+        <button id="card-shortcut" class="mail-prop" type="button" title="查看知识明信片" aria-label="查看知识明信片" hidden></button>
+      </div>
+      <div id="base-controls" class="base-actions" role="group" aria-label="桌宠控制">
+        <button id="home-dock" class="icon" title="回看山的小屋" aria-label="回看山的小屋">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3.5 10.5 8.5-7 8.5 7M6 9.5V20h12V9.5M10 20v-5.5h4V20"/></svg>
+          <i id="dock-unread" class="dock-dot" hidden></i>
+        </button>
+        <button id="chat-toggle" class="icon" title="对话和专注 (Alt+K)" aria-label="对话和专注" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 11.4a7.5 7.5 0 0 1-7.5 7.4 8 8 0 0 1-2.7-.5L5 20l.9-3.5a7.2 7.2 0 0 1-1.4-5.1A7.5 7.5 0 0 1 12 4a7.5 7.5 0 0 1 7.5 7.4Z"/><path d="M9 12h6"/></svg>
+        </button>
+        <button id="mute" class="icon" title="静音" aria-label="静音" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3.8v6H6l5 4Z"/><path class="sound" d="M14.8 8.8a4.2 4.2 0 0 1 0 6.4m2.4-8.9a7.6 7.6 0 0 1 0 11.4"/><path class="slash" d="m15 10 5 5m0-5-5 5"/></svg>
+        </button>
+        <button id="pet-menu-toggle" class="icon" title="桌宠菜单" aria-label="桌宠菜单" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h5m5 0h6M4 16h10m5 0h1"/><circle cx="11.5" cy="8" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg>
+        </button>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

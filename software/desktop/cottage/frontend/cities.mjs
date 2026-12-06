@@ -1,0 +1,108 @@
+function city({place,area,fragment,article,picture,encounters}) {
+  const [title,id] = article;
+  return {
+    place,area,fragment,picture,encounters,
+    title:`从${place}寄来的信`,query:`${place} ${area} 城市漫步 旅行见闻`,
+    body:`我在${area}走了一阵。回去的时候，满脑子都是刚刚经过的那条路。我把一篇读到的文章夹进背包，想回家和你一起翻翻。`,
+    source:{title,url:'https://zhuanlan.zhihu.com/p/'+id,provider:'知乎'}
+  };
+}
+
+export const TRAVEL_CITIES = {
+  beijing:city({
+    place:'北京',area:'故宫和景山',fragment:'红墙的影子',picture:'./assets/view-beijing.webp',
+    article:['故宫不累脚玩法！寄存行李+游玩路线','2032843549838943084'],
+    encounters:[
+      ['红墙边的猫','一只灰猫先过了影子，再不慌不忙地越过门槛。看山蹲下来给它让路。'],
+      ['角楼的风','站在景山往下看，屋脊像一页页翻开的书。风大了，看山只好按住帽檐。']
+    ]
+  }),
+  shanghai:city({
+    place:'上海',area:'北外滩',fragment:'外滩的晚灯',picture:'./assets/view-shanghai.webp',
+    article:['上海黄浦江边上骑行、跑步、citywalk的2条线路强烈推荐','719186925'],
+    encounters:[
+      ['晚灯落进江里','黄浦江上有船开过。看山等水平下来，才看清岸边的灯一盏盏倒回来。'],
+      ['被风掀起的报纸','江边有人把报纸折成了小船。风一来，纸船在长椅上先起了航。']
+    ]
+  }),
+  chengdu:city({
+    place:'成都',area:'人民公园与老茶馆',fragment:'茶馆的竹椅',picture:'./assets/view-chengdu.webp',
+    article:['来一场城市微旅行，成都15家新店走起！','370041728'],
+    encounters:[
+      ['茶盖响了一声','邻桌把茶盖轻轻碰了下碗沿，竹椅也跟着响。看山把这两声都当成了下午的钟。'],
+      ['慢半拍的棋局','两个爷爷对着棋盘想了很久。看山坐了一会儿，它先把茶喝完了。']
+    ]
+  }),
+  xian:city({
+    place:'西安',area:'西安城墙和钟楼',fragment:'城墙砖纹',picture:'./assets/view-xian.webp',
+    article:['西安暴走攻略,拖着箱子也能轻松逛吃','2048363122688316011'],
+    encounters:[
+      ['城墙上的风筝','风筝线影在城砖上扫来扫去。看山举起手，差一点就碰到了那道影子。'],
+      ['钟楼初亮','天还没有完全暗，钟楼的灯先亮了。看山绕着街口多走了一圈。']
+    ]
+  }),
+  hangzhou:city({
+    place:'杭州',area:'西湖湖边',fragment:'西湖的一阵风',picture:'./assets/view-hangzhou.webp',
+    article:['杭州的夏天纳凉，推荐收藏','530929572'],
+    encounters:[
+      ['柳条打招呼','柳条被风吹低，刚好轻轻扫过看山的耳朵。它回头，也对那棵柳树点了点头。'],
+      ['湖上小船','湖面上有一条小船往远处划。看山看了半天，最后把它认成了一片叶子。']
+    ]
+  }),
+  chongqing:city({
+    place:'重庆',area:'山城步道',fragment:'转角的石梯',picture:'./assets/view-chongqing.webp',
+    article:['重庆家庭四日游 | 本地人带路，解锁山城正确玩法','1981411948395516289'],
+    encounters:[
+      ['转角之后还是上坡','看山以为自己已经爬到了顶。拐过弯，它看见了另一段石阶。'],
+      ['头顶开过一列车','脚下是巷子，头顶是车声。看山找了个不挡路的位置，站着等下一列车。']
+    ]
+  }),
+  guangzhou:city({
+    place:'广州',area:'荔湾西关',fragment:'骑楼的檐雨',picture:'./assets/view-guangzhou.webp',
+    article:['如意坊半日游！西关风情+美食全攻略','2036433621309972540'],
+    encounters:[
+      ['骑楼下一阵雨','雨在柱子外面斜斜地下。看山沿着骑楼往前走，脚尖一次都没湿。'],
+      ['一窗趟栊的影子','木条的影子印在门槛上，看山跨过去的时候，数出了八根。']
+    ]
+  }),
+  nanjing:city({
+    place:'南京',area:'明城墙和梧桐路',fragment:'梧桐叶脉',picture:'./assets/view-nanjing.webp',
+    article:['〖江苏游记〗南京-美龄宫——玉树拥环宋美宫，项链镶嵌绿荫丛','625470025'],
+    encounters:[
+      ['梧桐叶落在肩上','看山一路背着那片叶子，直到在城墙根歇脚才发现。'],
+      ['老城砖的缝隙','一小丛草从砖缝里探出头来。看山没碰它，只在旁边蹲了一分钟。']
+    ]
+  }),
+  suzhou:city({
+    place:'苏州',area:'平江路与园林',fragment:'平江路的水纹',picture:'./assets/view-suzhou.webp',
+    article:['苏州2天1夜，在园林里做一场江南梦！','2044780935078475173'],
+    encounters:[
+      ['船桨拨动了一面墙','白墙的倒影被船桨划开，慢慢又拼了回来。看山觉得河也会折纸。'],
+      ['漏窗借来一角绿','透过园子里的窗，看山发现对面的树刚好填满了窗框。']
+    ]
+  }),
+  xiamen:city({
+    place:'厦门',area:'鼓浪屿与海边',fragment:'鹭岛海风',picture:'./assets/view-xiamen.webp',
+    article:['〖旅行攻略〗鹭岛日记——厦门 3 天 3 晚这么玩','669067185'],
+    encounters:[
+      ['穿过小巷的钢琴声','看山没找到是哪一扇窗在响，就沿着石板路走得慢了一点。'],
+      ['一圈白色小浪','看山在海边画了个圈。下一道浪把圈抹掉，又递回来一小截海草。']
+    ]
+  }),
+  qingdao:city({
+    place:'青岛',area:'青岛老城与栈桥',fragment:'老城的红瓦',picture:'./assets/view-qingdao.webp',
+    article:['山东青岛旅游必看：从栈桥日出到奥帆夜灯，10大必玩景点+美食地图！4天玩遍老城烟火与碧海蓝天','1946280832852563876'],
+    encounters:[
+      ['看海的红屋顶','看山在坡道顶端停了停。远处是海，近处的屋瓦被太阳晒得发亮。'],
+      ['海边来客','一只海鸥从背包上方掠过。看山抱紧自己的食物，和它隔着风打了个招呼。']
+    ]
+  }),
+  dali:city({
+    place:'大理',area:'洱海与苍山',fragment:'洱海的薄云',picture:'./assets/view-dali.webp',
+    article:['大理苍山应该怎么玩？三条索道全搞懂！','647346074'],
+    encounters:[
+      ['云在湖面歇脚','一片云的影子从湖面过去。看山沿岸走了几步，还是没追上。'],
+      ['古城的晚风','石板路上的脚步慢了下来。看山把还没写完的信夹在本子里，留到家再写。']
+    ]
+  })
+};

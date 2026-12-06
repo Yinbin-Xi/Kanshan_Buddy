@@ -1,0 +1,99 @@
+menu "Buddy Pet"
+
+    config BUDDY_AP_SSID
+        string "热点名称 (AP SSID)"
+        default "LiuKanshan-Buddy"
+
+    config BUDDY_AP_PASSWORD
+        string "热点密码 (8~63 字符)"
+        default "Kanshan-2026"
+
+    config BUDDY_STA_SSID
+        string "路由器 SSID (可选, 2.4GHz; 留空则仅 AP 模式)"
+        default ""
+
+    config BUDDY_STA_PASSWORD
+        string "路由器密码"
+        default ""
+
+    config BUDDY_TFT_MOSI
+        int "TFT DI/MOSI GPIO"
+        range 0 48
+        default 41
+
+    config BUDDY_TFT_SCLK
+        int "TFT SC/SCLK GPIO"
+        range 0 48
+        default 40
+
+    config BUDDY_TFT_CS
+        int "TFT CS GPIO"
+        range 0 48
+        default 1
+
+    config BUDDY_TFT_DC
+        int "TFT RS/DC GPIO"
+        range 0 48
+        default 42
+
+    config BUDDY_TFT_RST
+        int "TFT RST GPIO"
+        range 0 48
+        default 2
+
+    config BUDDY_TFT_BLK_GPIO
+        int "TFT BLK 背光 GPIO (-1 表示不由固件控制)"
+        range -1 48
+        default -1
+
+    config BUDDY_TOUCH_SDA
+        int "电容触摸 SDA GPIO"
+        range 0 48
+        default 38
+
+    config BUDDY_TOUCH_SCL
+        int "电容触摸 SCL GPIO"
+        range 0 48
+        default 39
+
+    config BUDDY_TOUCH_RST_GPIO
+        int "电容触摸 RST GPIO (-1 表示与 LCD RST 共用)"
+        range -1 48
+        default -1
+
+    config BUDDY_TOUCH_INT_GPIO
+        int "电容触摸 INT GPIO (-1 表示轮询)"
+        range -1 48
+        default -1
+
+    config BUDDY_AUDIO_ENABLE
+        bool "启用扬声器 (MAX98357A I2S 功放)"
+        default y
+        help
+          启用后使用 I2S0 输出提示音。未接功放也可保持开启，不影响其他功能。
+
+    config BUDDY_I2S_DIN
+        int "I2S DIN GPIO (接 MAX98357A DIN)"
+        range 0 48
+        default 6
+        depends on BUDDY_AUDIO_ENABLE
+
+    config BUDDY_I2S_BCLK
+        int "I2S BCLK GPIO (接 MAX98357A BCLK)"
+        range 0 48
+        default 5
+        depends on BUDDY_AUDIO_ENABLE
+
+    config BUDDY_I2S_LRC
+        int "I2S LRC/WS GPIO (接 MAX98357A LRC)"
+        range 0 48
+        default 4
+        depends on BUDDY_AUDIO_ENABLE
+
+    config BUDDY_I2S_SD
+        int "I2S SD GPIO (接 MAX98357A SD, 拉高使能)"
+        range 0 48
+        default 7
+        depends on BUDDY_AUDIO_ENABLE
+
+endmenu

@@ -1,0 +1,15 @@
+{
+  "v": 1,
+  "id": "e-101",
+  "type": "pet.react",
+  "source": "server",
+  "targets": ["desktop", "device"],
+  "payload": {
+    "turn_id": "t-001",
+    "text": "击个掌，这题拿下了。",
+    "emotion": "happy",
+    "motion": "bounce",
+    "voice_id": "praise_01",
+    "voice_target": "desktop"
+  }
+}

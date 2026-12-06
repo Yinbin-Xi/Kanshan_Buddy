@@ -1,0 +1,6 @@
+{
+  "name": "always-on-companion-desktop",
+  "version": "0.5.1",
+  "productName": "看山桌宠",
+  "main": "main.cjs"
+}
