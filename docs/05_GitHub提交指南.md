@@ -140,6 +140,6 @@ feat: 看山桌宠完整软硬件源码与文档
 ## 8. 作品表单填写
 
 - 代码仓库链接：`https://github.com/Yinbin-Xi/Kanshan_Buddy`
-- 在线体验：`https://yinbin-xi.github.io/Kanshan_Buddy/`
+- 在线体验：`https://yinbin-xi.github.io/Kanshan_Buddy/demo.html`（根地址会跳转到源码仓库）
 - 可运行版本：Releases 中的 `Kanshan_Buddy_V1.0`
 - 演示视频：仓库 `demo/kanshan-buddy-demo.mp4`，或 Release 附件

@@ -9,7 +9,7 @@
 
 <p align="center">
   <a href="demo/kanshan-buddy-demo.mp4">双世界演示视频</a> ·
-  <a href="https://yinbin-xi.github.io/Kanshan_Buddy/">在线网页版</a> ·
+  <a href="https://yinbin-xi.github.io/Kanshan_Buddy/demo.html">在线网页版</a> ·
   <a href="https://github.com/Yinbin-Xi/Kanshan_Buddy/releases">Windows 下载</a>
 </p>
 
@@ -91,7 +91,7 @@
 
 ### 方式二：在线预览小屋
 
-直接访问 GitHub Pages：<https://yinbin-xi.github.io/Kanshan_Buddy/>
+直接访问 GitHub Pages 在线体验：<https://yinbin-xi.github.io/Kanshan_Buddy/demo.html>（仓库根地址会自动跳转到源码仓库）
 
 ### 方式三：从源码运行小屋
 
